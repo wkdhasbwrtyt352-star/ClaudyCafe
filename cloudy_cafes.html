@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloudy | مقاهي السحابة</title>
+<style>
+:root{--brown:#965b43;--dark:#704331;--tan:#b77b53;--cream:#fff8f1;--peach:#f4dfd0;--ink:#51382e;--muted:#987b6d;--white:#fff;--line:#d9b9a6;--shadow:0 12px 32px #70433118}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+header{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);box-shadow:0 3px 16px #7043310c;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;color:var(--brown);letter-spacing:1px}.logo small{display:block;font-size:10px;letter-spacing:0;text-align:center;color:var(--muted);margin-top:-4px}
+nav{display:flex;gap:10px;align-items:center}.navbtn,.outline{background:white;color:var(--brown);border:1.5px solid var(--line);border-radius:24px;padding:10px 17px}.primary{background:var(--brown);color:white;border-radius:24px;padding:12px 20px;font-weight:bold}.primary:hover{background:var(--dark)}.iconbtn{background:#f8eee7;color:var(--brown);border-radius:50%;width:42px;height:42px;font-size:19px}
+main{max-width:1150px;margin:28px auto;padding:0 22px}.hero{border-radius:28px;background:linear-gradient(120deg,#f1d7c4,#fffaf5 60%,#ead0bd);padding:42px 5%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px;overflow:hidden}.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 15px;color:var(--dark)}.hero p{font-size:17px;line-height:1.9;max-width:550px;color:#765849}.hero-art{font-size:120px;text-align:center;filter:drop-shadow(0 12px 12px #7043312c)}.section-title{display:flex;justify-content:space-between;align-items:center;margin:34px 0 16px}.section-title h2{margin:0;color:var(--dark)}.searchrow{display:flex;gap:10px;margin:22px 0}.searchrow input,.field input,.field textarea,.field select{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:15px;background:white;outline:none;color:var(--ink)}input:focus,textarea:focus,select:focus{border-color:var(--brown)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:9px 16px;border-radius:22px;background:white;border:1px solid var(--line);color:var(--brown)}.chip.active{background:var(--brown);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cafe-card,.panel,.product-card{background:white;border:1px solid #ead8cc;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.cafe-cover{height:145px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#e8c6ae,#f8eee7)}.cafe-body{padding:17px}.cafe-body h3{margin:0 0 8px;font-size:21px}.muted{color:var(--muted);font-size:13px}.rating{color:#b47a3f;font-weight:bold}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cafe-body .primary{width:100%;margin-top:14px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.product-card{padding:14px}.product-photo{height:145px;background:#f4e4d8;border-radius:15px;display:grid;place-items:center;font-size:75px}.product-card h3{margin:12px 0 5px}.price{font-weight:bold;color:var(--brown);font-size:18px}
+.panel{padding:22px;margin:20px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:13px;margin:0 0 7px;color:var(--muted)}.field.full{grid-column:1/-1}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.detail-photo{height:340px;border-radius:22px;background:linear-gradient(140deg,#e5c2ac,#f8eee7);display:grid;place-items:center;font-size:150px}.size-options{display:flex;gap:8px;margin:12px 0 20px}.size-options button.selected{background:var(--brown);color:#fff}.qty{display:flex;align-items:center;gap:15px}.qty button{width:32px;height:32px;border-radius:50%;background:#f4e5db;color:var(--brown);font-weight:bold}.bottom-space{height:45px}.notice{padding:12px 16px;border-radius:13px;background:#f4e8df;color:var(--dark);margin:12px 0}.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:760px){header{padding:0 14px}.logo{font-size:22px}nav .navbtn{padding:8px 11px;font-size:12px}main{padding:0 14px}.hero{grid-template-columns:1fr;padding:28px}.hero-art{font-size:85px}.grid,.products{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr}.detail-photo{height:240px;font-size:110px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:460px){.grid,.products{grid-template-columns:1fr}.section-title{align-items:flex-start;gap:8px;flex-direction:column}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">☕ cloudy<small>for cloud coffee shops</small></div>
+ <nav>
+  <button class="navbtn" onclick="showPage('home')">الرئيسية</button>
+  <button class="navbtn" onclick="showPage('owner')">لوحة المقهى</button>
+  <button class="primary" onclick="showPage('login')">دخول / حساب جديد</button>
+ </nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div><div class="muted">قهوتك المفضلة أقرب إليك</div><h1>اكتشف مقاهي<br>مدينتك مع Cloudy</h1><p>تصفح المقاهي القريبة، شوف صور المشروبات وأسعارها وتقييمات الزبائن. وإذا عندك مقهى، اعرض منتجاتك ووصل لزبائن أكثر.</p><button class="primary" onclick="document.getElementById('cafes').scrollIntoView({behavior:'smooth'})">اكتشف المقاهي ←</button></div>
+  <div class="hero-art">☕</div>
+ </div>
+ <div class="section-title"><h2 id="cafes">المقاهي القريبة منك</h2><span class="muted">📍 بغداد</span></div>
+ <div class="searchrow"><input id="search" placeholder="ابحث عن مقهى أو منطقة..." oninput="renderCafes()"><button class="primary" onclick="renderCafes()">بحث</button></div>
+ <div class="filters"><button class="chip active" onclick="setArea('الكل',this)">الكل</button><button class="chip" onclick="setArea('المنصور',this)">المنصور</button><button class="chip" onclick="setArea('الاسكان',this)">الإسكان</button><button class="chip" onclick="setArea('الجادرية',this)">الجادرية</button></div>
+ <div class="grid" id="cafeGrid"></div>
+</section>
+<section id="cafePage" class="hidden">
+ <button class="outline" onclick="showPage('home')">→ رجوع للمقاهي</button>
+ <div class="section-title"><h2 id="cafeTitle"></h2><span class="rating" id="cafeRating"></span></div>
+ <p class="muted" id="cafeAddress"></p><p id="cafeAbout"></p>
+ <div class="section-title"><h2>قائمة المنتجات</h2><span class="muted">الصور والأسعار</span></div>
+ <div class="products" id="productGrid"></div>
+ </section>
+<section id="productPage" class="hidden">
+ <button class="outline" onclick="backCafe()">→ رجوع</button>
+ <div class="panel detail"><div class="detail-photo" id="productEmoji">☕</div><div>
+ <div class="rating" id="productRating">★ 4.5</div><h1 id="productName"></h1><div class="price" id="productPrice"></div>
+ <h3>حجم القهوة</h3><div class="size-options"><button class="chip selected" onclick="chooseSize(this,'صغير')">صغير</button><button class="chip" onclick="chooseSize(this,'وسط')">وسط</button><button class="chip" onclick="chooseSize(this,'كبير')">كبير</button></div>
+ <h4>عن المنتج</h4><p class="muted" id="productAbout"></p><div class="row"><span>الكمية</span><div class="qty"><button onclick="changeQty(-1)">−</button><b id="qty">1</b><button onclick="changeQty(1)">+</button></div></div>
+ <button class="primary" style="width:100%;margin-top:20px" onclick="buyNow()">أضف إلى السلة</button>
+ </div></div>
+</section>
+<section id="login" class="hidden">
+ <div class="panel" style="max-width:520px;margin:45px auto">
+ <h2 style="text-align:center">أهلاً بك في Cloudy ☕</h2><p class="muted" style="text-align:center">اختار نوع الحساب للمتابعة</p>
+ <div class="tabs"><button class="primary" id="customerTab" onclick="selectRole('customer')">زبون</button><button class="outline" id="ownerTab" onclick="selectRole('owner')">صاحب مقهى</button></div>
+ <div class="field"><label>الاسم أو البريد الإلكتروني</label><input id="loginName" placeholder="أدخل اسمك"></div><br>
+ <div class="field"><label>كلمة المرور</label><input type="password" placeholder="كلمة المرور"></div><br>
+ <button class="primary" style="width:100%" onclick="loginGo()">دخول / إنشاء حساب</button><div class="notice">هذا نموذج تجريبي للواجهة؛ تسجيل الدخول الفعلي يحتاج ربط قاعدة بيانات وخدمة مصادقة.</div>
+ </div>
+</section>
+<section id="owner" class="hidden">
+ <div class="section-title"><h2>لوحة صاحب المقهى</h2><span class="muted">إدارة صفحة المقهى والمنتجات</span></div>
+ <div class="panel"><h3>معلومات المقهى</h3><div class="formgrid">
+ <div class="field"><label>اسم المقهى</label><input id="ownerCafe" placeholder="مثلاً: Cloud Coffee"></div>
+ <div class="field"><label>المنطقة</label><input id="ownerArea" placeholder="المنصور، بغداد"></div>
+ <div class="field full"><label>وصف المقهى</label><textarea id="ownerAbout" rows="2" placeholder="اكتب نبذة قصيرة عن المقهى"></textarea></div>
+ </div><button class="primary" style="margin-top:14px" onclick="saveCafe()">حفظ معلومات المقهى</button></div>
+ <div class="panel"><h3>إضافة منتج جديد</h3><div class="formgrid">
+ <div class="field"><label>اسم المنتج</label><input id="newName" placeholder="كابتشينو"></div>
+ <div class="field"><label>السعر (د.ع)</label><input id="newPrice" type="number" placeholder="5000"></div>
+ <div class="field"><label>التصنيف</label><select id="newCategory"><option>قهوة</option><option>مشروبات باردة</option><option>حلويات</option><option>أخرى</option></select></div>
+ <div class="field"><label>رمز/صورة مؤقتة</label><select id="newEmoji"><option>☕</option><option>🧋</option><option>🍰</option><option>🥤</option></select></div>
+ <div class="field full"><label>وصف المنتج</label><textarea id="newAbout" rows="2" placeholder="مكونات المنتج أو حجمه..."></textarea></div>
+ </div><button class="primary" style="margin-top:14px" onclick="addProduct()">إضافة المنتج</button><div id="ownerMsg"></div></div>
+ <div class="panel"><h3>متطلبات مفيدة لصاحب المقهى</h3><p class="muted">تقدر تضيف لاحقاً: صور حقيقية للمنتجات، ساعات العمل، رقم التواصل، حالة التوفر، وتعديل أو حذف المنتجات.</p></div>
+</section>
+<section id="cart" class="hidden"><div class="panel"><h2>سلة الطلبات</h2><div id="cartContent"></div><button class="primary" onclick="showPage('home')">متابعة التصفح</button></div></section>
+</main>
+<footer>Cloudy — اكتشف قهوتك، وخلّي مقهاك معروف ☕</footer>
+<script>
+const cafes=[
+ {id:1,name:'Ben coffee',area:'المنصور',emoji:'☕',rating:4.5,about:'قهوة مختصة وأجواء هادئة في قلب المنصور.',products:[{name:'Cappuccino',price:5250,emoji:'☕',rating:4.5,about:'مزيج متوازن من الإسبريسو والحليب المبخر ورغوة ناعمة.'},{name:'Latte',price:5000,emoji:'🥛',rating:4.7,about:'إسبريسو مع حليب كريمي.'},{name:'Espresso',price:4000,emoji:'☕',rating:4.4,about:'قهوة مركزة وغنية بالنكهة.'}]},
+ {id:2,name:'Aya coffee',area:'المنصور',emoji:'🍵',rating:4.7,about:'مشروبات متنوعة ولمسة مميزة.',products:[{name:'Spanish Latte',price:6000,emoji:'🥛',rating:4.8,about:'لاتيه غني بطعم الحليب المكثف.'},{name:'Mocha',price:5500,emoji:'🍫',rating:4.5,about:'قهوة مع الشوكولاتة والحليب.'}]},
+ {id:3,name:'Jannah coffee',area:'الاسكان',emoji:'☕',rating:4.6,about:'مكان لطيف لعشاق القهوة.',products:[{name:'Americano',price:4500,emoji:'☕',rating:4.6,about:'إسبريسو مخفف بالماء الساخن.'},{name:'Cappuccino',price:5000,emoji:'☕',rating:4.5,about:'إسبريسو وحليب ورغوة.'}]},
+ {id:4,name:'Loni coffee',area:'الاسكان',emoji:'🧋',rating:4.3,about:'قهوة ومشروبات باردة.',products:[{name:'Iced Latte',price:5500,emoji:'🧋',rating:4.4,about:'لاتيه بارد ومنعش.'}]},
+ {id:5,name:'Sora coffee',area:'الجادرية',emoji:'🥤',rating:4.8,about:'مشروبات عصرية وحلويات.',products:[{name:'Iced Spanish',price:6500,emoji:'🧋',rating:4.9,about:'مشروب بارد بطعم غني.'}]}
+];
+let area='الكل',currentCafe=null,currentProduct=null,qty=1,size='صغير',role='customer',cart=[];
+function showPage(id){['home','cafePage','productPage','login','owner','cart'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function setArea(a,b){area=a;document.querySelectorAll('.filters .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderCafes()}
+function renderCafes(){let q=(document.getElementById('search')?.value||'').toLowerCase();let list=cafes.filter(c=>(area==='الكل'||c.area===area)&&(c.name.toLowerCase().includes(q)||c.area.includes(q)));document.getElementById('cafeGrid').innerHTML=list.map(c=>`<article class="cafe-card"><div class="cafe-cover">${c.emoji}</div><div class="cafe-body"><div class="row"><h3>${c.name}</h3><span class="rating">★ ${c.rating}</span></div><p class="muted">📍 بغداد - ${c.area}</p><button class="primary" onclick="openCafe(${c.id})">عرض المقهى والمنتجات</button></div></article>`).join('')||'<div class="empty">ماكو نتائج مطابقة للبحث.</div>'}
+function openCafe(id){currentCafe=cafes.find(c=>c.id===id);document.getElementById('cafeTitle').textContent=currentCafe.name;document.getElementById('cafeRating').textContent='★ '+currentCafe.rating;document.getElementById('cafeAddress').textContent='📍 بغداد - '+currentCafe.area;document.getElementById('cafeAbout').textContent=currentCafe.about;document.getElementById('productGrid').innerHTML=currentCafe.products.map((p,i)=>`<article class="product-card"><div class="product-photo">${p.emoji}</div><h3>${p.name}</h3><div class="row"><span class="price">${p.price.toLocaleString('en-US')} د.ع</span><span class="rating">★ ${p.rating}</span></div><button class="outline" style="width:100%;margin-top:12px" onclick="openProduct(${i})">التفاصيل</button></article>`).join('');showPage('cafePage')}
+function openProduct(i){currentProduct=currentCafe.products[i];qty=1;size='صغير';document.getElementById('productEmoji').textContent=currentProduct.emoji;document.getElementById('productName').textContent=currentProduct.name;document.getElementById('productPrice').textContent=currentProduct.price.toLocaleString('en-US')+' د.ع';document.getElementById('productRating').textContent='★ '+currentProduct.rating;document.getElementById('productAbout').textContent=currentProduct.about;document.getElementById('qty').textContent=qty;showPage('productPage')}
+function chooseSize(b,s){size=s;document.querySelectorAll('.size-options button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function changeQty(n){qty=Math.max(1,qty+n);document.getElementById('qty').textContent=qty}
+function backCafe(){openCafe(currentCafe.id)}
+function buyNow(){cart.push({name:currentProduct.name,cafe:currentCafe.name,qty,size,price:currentProduct.price});document.getElementById('cartContent').innerHTML=cart.map(x=>`<p>${x.name} — ${x.cafe} | ${x.size} | الكمية: ${x.qty} | ${(x.price*x.qty).toLocaleString('en-US')} د.ع</p>`).join('');showPage('cart')}
+function selectRole(r){role=r;document.getElementById('customerTab').className=r==='customer'?'primary':'outline';document.getElementById('ownerTab').className=r==='owner'?'primary':'outline'}
+function loginGo(){if(role==='owner')showPage('owner');else showPage('home')}
+function saveCafe(){let name=document.getElementById('ownerCafe').value.trim(),a=document.getElementById('ownerArea').value.trim();if(!name||!a){alert('يرجى إدخال اسم المقهى والمنطقة');return}let c=cafes.find(x=>x.id===99);if(!c){c={id:99,name,area:a,emoji:'☕',rating:5,about:document.getElementById('ownerAbout').value||'مقهى جديد على Cloudy',products:[]};cafes.unshift(c)}else{c.name=name;c.area=a;c.about=document.getElementById('ownerAbout').value}renderCafes();document.getElementById('ownerMsg').innerHTML='<div class="notice">تم حفظ معلومات المقهى في هذا النموذج التجريبي.</div>'}
+function addProduct(){let name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value);if(!name||!price){alert('أدخل اسم المنتج والسعر');return}let c=cafes.find(x=>x.id===99);if(!c){c={id:99,name:document.getElementById('ownerCafe').value||'مقهى جديد',area:document.getElementById('ownerArea').value||'بغداد',emoji:'☕',rating:5,about:'',products:[]};cafes.unshift(c)}c.products.push({name,price,emoji:document.getElementById('newEmoji').value,rating:5,about:document.getElementById('newAbout').value||'منتج جديد'});document.getElementById('ownerMsg').innerHTML='<div class="notice">تمت إضافة المنتج إلى صفحة المقهى.</div>';document.getElementById('newName').value='';document.getElementById('newPrice').value='';renderCafes()}
+renderCafes();
+</script>
+</body>
+</html>
